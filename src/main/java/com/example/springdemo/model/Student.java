@@ -1,12 +1,12 @@
 package com.example.springdemo.model;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "tb_user")
 public class Student {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -21,18 +21,18 @@ public class Student {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
-
     private String major; // 或者使用包装类型 String
-    public String getMajor() {
-        return major;
-    }
 
-    public void setMajor(String major) {
+    public Student(int id, String username, String password, char gender, String addr, LocalDateTime createdAt, String major) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.gender = gender;
+        this.addr = addr;
+        this.createdAt = createdAt;
         this.major = major;
     }
-
-    // 构造器
-    public Student() {}
+    public Student(){}
 
     public int getId() {
         return id;
@@ -82,13 +82,11 @@ public class Student {
         this.createdAt = createdAt;
     }
 
-    public Student(int id, String username, String password, char gender, String addr, LocalDateTime createdAt, String major) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.gender = gender;
-        this.addr = addr;
-        this.createdAt = createdAt;
+    public String getMajor() {
+        return major;
+    }
+
+    public void setMajor(String major) {
         this.major = major;
     }
 }
